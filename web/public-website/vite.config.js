@@ -1,11 +1,16 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
 export default defineConfig({
   devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
+    // Enable DevTools only during development
+    apply: "serve",
   },
+
   plugins: [react()],
-})
+
+  resolve: {
+    dedupe: ["react", "react-dom", "react-router-dom"],
+  },
+});
